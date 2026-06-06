@@ -1,0 +1,8 @@
+const firebaseConfig = {
+  apiKey: "AIzaSyDyu_7ymonLIZrDc7AR5QCruDnrJUaCh-k",
+  authDomain: "navarra-6edec.firebaseapp.com",
+  projectId: "navarra-6edec",
+  storageBucket: "navarra-6edec.firebasestorage.app",
+  messagingSenderId: "839717519628",
+  appId: "1:839717519628:web:b5fcc1039018d89bdfc929"
+};

@@ -1,0 +1,55 @@
+<div class="position-relative">
+
+  <br>  
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">Lista de residentes</h1>
+  <br>  
+</div>
+<br>
+<div class="container">
+
+  <table class="table table table-striped table-hover">
+    <thead>
+      <tr>
+        <!-- <th scope="col">Edificio</th> -->
+        <th scope="col">Departamento</th>
+        <!-- <th scope="col">Extencion</th> -->
+        <th scope="col">Nombres</th>
+        <th scope="col">Apellidos</th>
+        <th scope="col">N° Documento</th>
+        <!-- <th scope="col">Direccion</th> -->
+        <th scope="col">Telefono</th>
+        <th scope="col">Correo Electronico</th>
+        <!-- <th scope="col">Nombres</th>
+        <th scope="col">Apellidos</th>
+        <th scope="col">Documento de Identidad</th>
+        <th scope="col">Telefono</th>
+        <th scope="col">Correo Electronico</th> -->
+        <th scope="col">Accion</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let unidad of unidades">
+        <!-- <td>{{ unidad.edificio }}</td> -->
+        <td>{{ unidad.departamento }}</td>
+        <!-- <td>{{ unidad.extencion }}</td> -->
+        <!-- <td>{{ unidad.nombresI ? unidad.nombresI : unidad.nombres }}</td>   -->
+        <!-- <td *ngIf="unidad.nombresI == null" >{{unidad.nombres}}</td> -->
+        <td>{{ unidad.apellidos }}</td>
+        <td>{{ unidad.docIdentidad }}</td>
+        <!-- <td>{{ unidad.direccion }}</td> -->
+        <td>{{ unidad.telefono }}</td>
+        <td>{{ unidad.correoElectronico }}</td>
+        <!-- <td>{{ unidad.nombresI }}</td>
+        <td>{{ unidad.apellidosI }}</td>
+        <td>{{ unidad.docIdentidadI }}</td>
+        <td>{{ unidad.telefonoI }}</td>
+        <td>{{ unidad.correoElectronicoI }}</td> -->
+        <td>
+          <a class="link-offset-2 link-offset-3-hover link-underline link-underline-opacity-0 link-underline-opacity-75-hover" href="">
+            Detalles
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

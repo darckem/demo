@@ -1,0 +1,97 @@
+<div class="position-relative">
+  <br />
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">
+    Reporte general de Correspondencia
+  </h1>
+  <br />
+  <br />
+</div>
+<div class="container">
+  <button
+    class="btn btn-primary"
+    (click)="cargarCorrespondencia()"
+    [disabled]="botonDesactivado"
+  >
+    Cargar Correspondencia
+  </button>
+  <form class="row g-3" (ngSubmit)="crearPdf()" [formGroup]="busquedaForm">
+    <div class="col-1"></div>
+    <div class="col-10">
+      <div class="row justify-content-center">
+        <div class="col-auto">
+          <label class="col-form-label">FECHA INICIO:</label>
+        </div>
+        <div class="col-2">
+          <input
+            type="date"
+            formControlName="inicio"
+            class="form-control w-full"
+          />
+        </div>
+        <div class="col-auto">
+          <label class="col-form-label">FECHA FIN:</label>
+        </div>
+        <div class="col-2">
+          <input
+            type="date"
+            formControlName="fin"
+            class="form-control w-full"
+          />
+        </div>
+
+        <div class="col-1">
+          <button
+            type="button"
+            [disabled]="this.busquedaForm.invalid"
+            (click)="
+              filtrarPorRango(
+                busquedaForm.value.inicio!,
+                busquedaForm.value.fin!
+              )
+            "
+            class="btn btn-success"
+          >
+            Filtrar
+          </button>
+        </div>
+        <div class="col-1">
+          <button
+            type="submit"
+            [disabled]="!botonDesactivado"
+            class="btn btn-primary"
+          >
+            Imprimir
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="col-1"></div>
+  </form>
+
+  <table class="table table table-striped table-hover">
+    <thead>
+      <tr>
+        <th scope="col">Remitente</th>
+        <th scope="col">Destinatario</th>
+        <th scope="col">Fecha de recepción</th>
+        <th scope="col">Fecha de entrega</th>
+        <th scope="col">Descripción del paquete</th>
+        <th scope="col">Estado</th>
+        <th scope="col">Observaciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let registro of correspondenciaF ?? correspondencia; index as i"
+      >
+        <td>{{ registro.nombreRemitente }}</td>
+        <td>{{ registro.nombreDestinatario }}</td>
+        <td>{{ registro.fechaRecepcion }}</td>
+        <td>{{ registro.fechaEntrega }}</td>
+        <td>{{ registro.descripcion }}</td>
+        <td>{{ registro.estado }}</td>
+        <td>{{ registro.observaciones ?? "N/A" }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,95 @@
+<div class="position-relative">
+  <br />
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">
+    Reporte general de Visitas
+  </h1>
+  <br />
+  <br />
+</div>
+<div class="container">
+  <button
+    class="btn btn-primary"
+    (click)="cargarVisitas()"
+    [disabled]="botonDesactivado"
+  >
+    Cargar Visitas
+  </button>
+  <form class="row g-3" (ngSubmit)="crearPdf()" [formGroup]="busquedaForm">
+    <div class="col-2"></div>
+    <div class="col-8">
+      <div class="row justify-content-center">
+        <div class="col-auto">
+          <label class="col-form-label">BUSQUEDA:</label>
+        </div>
+        <div class="col-6">
+          <input
+            type="text"
+            formControlName="buscar"
+            placeholder="Filtrar Visita"
+            class="form-control w-full"
+          />
+        </div>
+
+        <div class="col-auto">
+          <button type="submit" class="btn btn-primary">Imprimir</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-2"></div>
+  </form>
+  <br />
+  <table class="table table table-striped table-hover">
+    <thead>
+      <tr>
+        <th scope="col">N°</th>
+        <th scope="col">Nombres</th>
+        <th scope="col">Apellidos</th>
+        <th scope="col">Documento de Identidad</th>
+        <th scope="col">N° de Teléfono</th>
+        <!-- <th scope="col">Fecha de Ingreso</th>
+          <th scope="col">Fecha de Salida</th> -->
+        <th scope="col">Tipo de Visita</th>
+        <th scope="col">Dirección</th>
+        <!-- <th scope="col">N° parqueo</th> -->
+        <!-- <th scope="col">Extencion</th>
+          <th scope="col">Direccion</th>
+          <th scope="col">Telefono</th>
+          <th scope="col">Correo Electronico</th> -->
+        <!-- <th scope="col">Nombres</th>
+          <th scope="col">Apellidos</th>
+          <th scope="col">Documento de Identidad</th>
+          <th scope="col">Correo Electronico</th> -->
+        <!-- <th scope="col">Observaciones</th> -->
+        <!-- <th scope="col">Accion</th> -->
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let visit of filtrarDatos(); index as i">
+        <td>{{ i + 1 }}</td>
+        <td>{{ visit.nombres }}</td>
+        <td>{{ visit.apellidos }}</td>
+        <td>{{ visit.documento }}</td>
+        <td>{{ visit.telefono }}</td>
+        <!-- <td>{{ strToDate(registro.ingreso) | date:'dd/MM/yyyy HH:mm:ss' }}</td>   -->
+        <!-- <td *ngIf="registro.nombresI == null" >{{registro.nombres}}</td> -->
+        <td>{{ visit.tipo }}</td>
+        <td>
+          {{
+            visit.direccion == "" || visit.direccion == null
+              ? "N/A"
+              : visit.direccion
+          }}
+        </td>
+        <!-- <td>{{ prop.nroParqueo != null ? prop.nroParqueo : 'N/A' }}</td>
+          <td>{{ prop.observaciones != null ? prop.observaciones : 'N/A' }}</td> -->
+        <!-- <td>
+            <button type="button" *ngIf="!registro.salida" class="btn btn-danger" (click)="registrarSalida(registro.id)">Registrar Salida</button>
+          </td> -->
+      </tr>
+    </tbody>
+  </table>
+  <!-- <span>
+    <pre >1</pre>
+    <pre *ngFor="let registro of filteredData">{{registro | json}}</pre>
+  </span> -->
+</div>

@@ -1,0 +1,221 @@
+<div class="container">
+  <div class="position-relative">
+    <br />
+    <h1 class="position-absolute top-0 start-50 translate-middle-x">
+      Reporte detallado de Propietarios
+    </h1>
+    <br />
+  </div>
+  <br />
+  <br />
+
+  <form class="row g-3" (ngSubmit)="buscar()" [formGroup]="busquedaForm">
+    <div class="col-2"></div>
+    <div class="col-8">
+      <div class="row justify-content-center">
+        <div class="col-auto">
+          <label class="col-form-label">BUSQUEDA:</label>
+        </div>
+        <div class="col-6">
+          <input
+            type="text"
+            formControlName="busqueda"
+            list="datalistOptions2"
+            placeholder="Buscar Propietario"
+            class="form-control w-full"
+          />
+          <datalist id="datalistOptions2">
+            <option
+              *ngFor="let propietario of propietarios"
+              [value]="
+                propietario.doc +
+                ' - ' +
+                propietario.nombres +
+                ' ' +
+                propietario.apellidos +
+                ' - ' +
+                propietario.departamento
+              "
+            ></option>
+          </datalist>
+        </div>
+
+        <div class="col-auto">
+          <button type="submit" class="btn btn-primary">Buscar</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-2"></div>
+  </form>
+  <br />
+  <br />
+  <ng-container *ngIf="this.propietario.doc != ''">
+    <form (ngSubmit)="actualizar()" [formGroup]="propietarioForm">
+      <div class="row row-cols-2">
+        <div class="col-9">
+          <div class="row">
+            <div class="col-4">
+              <label class="form-label">Nombres</label>
+              <input
+                type="text"
+                formControlName="nombres"
+                class="form-control"
+              />
+            </div>
+            <div class="col-4">
+              <label class="form-label">Apellidos</label>
+              <input
+                type="text"
+                formControlName="apellidos"
+                class="form-control"
+              />
+            </div>
+            <div class="col-4">
+              <label class="form-label">N° de Documento</label>
+              <input type="text" formControlName="doc" class="form-control" />
+            </div>
+          </div>
+          <br />
+          <div class="row">
+            <div class="col-4">
+              <label class="form-label">Telefono</label>
+              <input
+                type="text"
+                formControlName="telefono"
+                class="form-control"
+              />
+            </div>
+            <div class="col-4">
+              <label class="form-label">Correo electronico</label>
+              <input
+                type="text"
+                formControlName="correo"
+                class="form-control"
+              />
+            </div>
+            <div class="col-4">
+              <label class="form-label">Edificio</label>
+              <input
+                type="text"
+                formControlName="edificio"
+                class="form-control"
+              />
+            </div>
+          </div>
+          <br />
+          <div class="row" *ngIf="propietario.placa">
+            <div class="col-4">
+              <label class="form-label">Marca del vehiculo</label>
+              <input type="text" formControlName="marca" class="form-control" />
+            </div>
+            <div class="col-4">
+              <label class="form-label">Color del vehiculo</label>
+              <input type="text" formControlName="color" class="form-control" />
+            </div>
+            <div class="col-4">
+              <label class="form-label">Placa del vehiculo</label>
+              <input type="text" formControlName="placa" class="form-control" />
+            </div>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="col">
+            <img
+              [src]="this.base64Image ? this.base64Image : propietario.foto"
+              [height]="250"
+              [width]="250"
+              [alt]="
+                propietarioForm.value.nombres + propietarioForm.value.apellidos
+              "
+            />
+          </div>
+          <br />
+          <div *ngIf="this.modificando == true">
+            <div class="input-group mb-3">
+              <input
+                type="file"
+                class="form-control"
+                (change)="onFileSelected($event)"
+                id="inputGroupFile"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <br />
+      <div class="row">
+        <div class="col-2">
+          <label class="form-label">Departamento</label>
+          <input
+            type="text"
+            formControlName="departamento"
+            class="form-control"
+          />
+        </div>
+        <div class="col-2">
+          <label class="form-label">Extension</label>
+          <input type="text" formControlName="extension" class="form-control" />
+        </div>
+        <div class="col-2">
+          <label class="form-label">Fecha de Ingreso</label>
+          <input
+            type="date"
+            formControlName="fechaIngreso"
+            class="form-control"
+          />
+        </div>
+        <div class="col-2">
+          <label class="form-label">Fecha de Salida</label>
+          <input
+            type="date"
+            formControlName="fechaSalida"
+            class="form-control"
+          />
+        </div>
+        <div class="col-2">
+          <label class="form-label">N° de Parqueos</label>
+          <input
+            type="text"
+            formControlName="numeroParqueo"
+            class="form-control"
+          />
+        </div>
+        <div class="col-2">
+          <label class="form-label">N° de Bodega</label>
+          <input type="text" formControlName="bodega" class="form-control" />
+        </div>
+      </div>
+      <!-- <div class="row">
+        <div class="col-4">5</div>
+        <div class="col-4">5</div>
+        <div class="col-4">5</div>
+      </div> -->
+      <br />
+      <div class="row">
+        <div class="col-6">
+          <button type="button" (click)="crearPdf()" class="btn btn-primary">
+            Imprimir
+          </button>
+        </div>
+        <div class="col-3">
+          <div *ngIf="this.user == 'brendan_lujan@pretoria.com.bo'">
+            <button type="button" (click)="actualizar()" class="btn btn-danger">
+              Modificar
+            </button>
+          </div>
+        </div>
+        <div class="col-3">
+          <div *ngIf="this.modificando == true">
+            <button
+              type="button"
+              (click)="updateProp()"
+              class="btn btn-success"
+            >
+              Guardar
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </ng-container>
+</div>

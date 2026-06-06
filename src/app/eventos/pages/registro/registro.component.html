@@ -1,0 +1,58 @@
+<div class="position-relative">
+  <br />
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">
+    Registro de Eventos
+  </h1>
+  <br />
+</div>
+<br />
+<div class="container">
+  <br />
+  <form
+    class="row g-3"
+    (ngSubmit)="registrarReserva()"
+    [formGroup]="reservaForm"
+  >
+    <div class="col-3"></div>
+    <div class="col-6">
+      <legend class="h3">Reserva</legend>
+      <label class="form-label">*Lugar:</label>
+      <input type="text" formControlName="lugar" class="form-control" />
+    </div>
+    <div class="col-3"></div>
+    <div class="col-3"></div>
+    <div class="col-6">
+      <label class="form-label">*Nombre:</label>
+      <input type="text" formControlName="nombre" class="form-control" />
+    </div>
+    <div class="col-3"></div>
+
+    <div class="col-3"></div>
+    <div class="col-3">
+      <label class="form-label">*Fecha:</label>
+      <input type="date" formControlName="fechaReserva" class="form-control" />
+    </div>
+    <div class="col-3">
+      <label class="form-label">*Hora:</label>
+      <input type="time" formControlName="horaReserva" class="form-control" />
+    </div>
+    <div class="col-3"></div>
+    <div class="col-3"></div>
+    <div class="col-6">
+      <label class="form-label">*Observaciones:</label>
+      <textarea class="form-control" formControlName="observaciones"></textarea>
+    </div>
+    <div class="col-3"></div>
+    <div class="col-3"></div>
+    <div class="col-6">
+      <button
+        [disabled]="this.reservaForm.invalid || this.procesandoAccion"
+        class="btn btn-primary btn-lg"
+        type="submit"
+      >
+        Guardar
+      </button>
+    </div>
+    <div class="col-3"></div>
+  </form>
+</div>

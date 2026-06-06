@@ -1,0 +1,17 @@
+services:
+  # Este servicio se encarga de construir la aplicación Angular.
+  builder:
+    # Indica a Docker Compose que construya una imagen a partir de un Dockerfile.
+    build:
+      # El contexto es el directorio actual (donde se encuentra este archivo).
+      context: .
+      # Especifica el nombre del Dockerfile a utilizar.
+      dockerfile: Dockerfile.build
+    # El contenedor se detendrá después de la construcción, lo cual es normal.
+    # El propósito principal es la creación de los artefactos de build.
+
+    # Monta un volumen para copiar la carpeta 'dist' desde el contenedor a la máquina local.
+    # 1. './dist_output': Es la carpeta que se creará en tu directorio de proyecto en la máquina local.
+    # 2. '/app/dist': Es la ruta donde Angular genera los archivos de producción dentro del contenedor.
+    volumes:
+      - ./dist_output:/app

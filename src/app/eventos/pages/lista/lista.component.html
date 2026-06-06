@@ -1,0 +1,57 @@
+<div class="position-relative">
+  <br />
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">
+    Lista de Eventos Activos
+  </h1>
+  <br />
+</div>
+<br />
+<div class="container">
+  <table class="table table table-striped table-hover">
+    <thead>
+      <tr>
+        <th scope="col">Lugar</th>
+        <th scope="col">Nombre</th>
+        <th scope="col">Reserva</th>
+        <th scope="col">Observaciones</th>
+        <th scope="col">Inicio</th>
+        <th scope="col">Acción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let evento of reservas">
+        <td>{{ evento.lugar }}</td>
+        <td>{{ evento.nombre }}</td>
+        <td>
+          {{
+            evento.fechaReserva | date : "dd-MM-yyyy" + " " + evento.horaReserva
+          }}
+        </td>
+        <td>{{ evento.observaciones }}</td>
+        <td>{{ evento.inicio == "" ? "N/A" : evento.inicio }}</td>
+        <td>
+          <div class="row">
+            <div class="col-6" *ngIf="evento.inicio == ''">
+              <button
+                type="button"
+                class="btn btn-success btn-lg"
+                (click)="iniciarEvento(evento.id!)"
+              >
+                Inciar
+              </button>
+            </div>
+            <div class="col-6" *ngIf="evento.inicio != ''">
+              <button
+                type="button"
+                class="btn btn-danger btn-lg"
+                (click)="finalizarEvento(evento.id!)"
+              >
+                Finalizar
+              </button>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

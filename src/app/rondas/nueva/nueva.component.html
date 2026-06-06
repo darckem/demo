@@ -1,0 +1,95 @@
+<div class="container">
+  <h1 class="text-center">Informe de Ronda</h1>
+  <!-- 📸 SECCIÓN 1: Formulario de carga -->
+  <div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+      <div class="row">
+        <h5>Capturar imagen</h5>
+      </div>
+      <div class="row">
+        <div #videoElement>
+          <webcam
+            class="text-center"
+            [videoOptions]="opcionesVideo"
+            [trigger]="trigger"
+            [width]="300"
+            [height]="300"
+            (imageCapture)="handleImage($event)"
+            (cameraSwitched)="cameraSwitched($event)"
+          ></webcam>
+        </div>
+      </div>
+      <button
+        class="btn btn-lg btn-warning"
+        [disabled]="!stream"
+        (click)="toggleTorch()"
+      >
+        {{ torchActivo ? "Apagar Flash" : "Encender Flash" }}
+      </button>
+
+      <button class="btn btn-lg btn-primary" (click)="triggerCaptura()">
+        📸 Capturar
+      </button>
+    </div>
+
+    <div class="col-md-6 text-center">
+      <div class="row">
+        <h5>Previsualización</h5>
+      </div>
+      <div *ngIf="tempUrl">
+        <img
+          [src]="tempUrl"
+          [height]="300"
+          [width]="300"
+          class="img-fluid mb-2 rounded border"
+        />
+      </div>
+      <div class="row">
+        <textarea
+          class="form-control"
+          placeholder="Descripción"
+          [(ngModel)]="tempDescription"
+          rows="3"
+        ></textarea>
+      </div>
+      <br />
+      <button
+        class="btn btn-success"
+        (click)="agregarItem()"
+        [disabled]="!tempUrl || !tempDescription"
+      >
+        ➕ Agregar al informe
+      </button>
+    </div>
+  </div>
+  <br />
+  <hr />
+  <!-- 🖼️ SECCIÓN 2: Galería de tarjetas -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let item of items.controls; let i = index">
+      <div class="card h-100">
+        <img [src]="item.value.url" class="card-img-top" alt="..." />
+        <div class="card-body">
+          <p class="card-text">{{ item.value.description }}</p>
+          <p class="card-text text-end">
+            <small class="text-body-secondary">{{
+              item.value.timestamp | date : "HH:mm"
+            }}</small>
+          </p>
+          <button class="btn btn-sm btn-danger" (click)="removeItem(i)">
+            🗑️ Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="items.length >= 1" class="d-flex justify-content-between mb-3">
+    <button class="btn btn-lg btn-danger mt-4" (click)="reset()">
+      🔄 Reiniciar
+    </button>
+    <button class="btn btn-lg btn-success mt-4" (click)="generarPDF()">
+      📄 Generar PDF
+    </button>
+  </div>
+</div>
+<br />

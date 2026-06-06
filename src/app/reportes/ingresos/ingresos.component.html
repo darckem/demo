@@ -1,0 +1,124 @@
+<div class="position-relative">
+  <br />
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">
+    Reporte general de Ingresos
+  </h1>
+  <br />
+  <br />
+</div>
+<div class="container">
+  <button
+    class="btn btn-primary"
+    (click)="cargarVisitantes()"
+    [disabled]="botonDesactivado"
+  >
+    Cargar Ingresos
+  </button>
+  <form class="row g-3" (ngSubmit)="crearPdf()" [formGroup]="busquedaForm">
+    <div class="col-1"></div>
+    <div class="col-10">
+      <div class="row justify-content-center">
+        <div class="col-auto">
+          <label class="col-form-label">FECHA INICIO:</label>
+        </div>
+        <div class="col-2">
+          <input
+            type="date"
+            formControlName="inicio"
+            class="form-control w-full"
+          />
+        </div>
+        <div class="col-auto">
+          <label class="col-form-label">FECHA FIN:</label>
+        </div>
+        <div class="col-2">
+          <input
+            type="date"
+            formControlName="fin"
+            class="form-control w-full"
+          />
+        </div>
+
+        <div class="col-1">
+          <button
+            type="button"
+            [disabled]="this.busquedaForm.invalid"
+            (click)="
+              filtrarPorRango(
+                busquedaForm.value.inicio!,
+                busquedaForm.value.fin!
+              )
+            "
+            class="btn btn-success"
+          >
+            Filtrar
+          </button>
+        </div>
+        <div class="col-1">
+          <button type="submit" class="btn btn-primary">Imprimir</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-1"></div>
+  </form>
+  <br />
+  <table class="table table table-striped table-hover">
+    <thead>
+      <tr>
+        <th scope="col">N°</th>
+        <th scope="col">Nombres</th>
+        <th scope="col">Apellidos</th>
+        <th scope="col">Documento</th>
+        <th scope="col">Vehículo</th>
+        <th scope="col">N° de Parqueo</th>
+        <th scope="col">Fecha de Ingreso</th>
+        <th scope="col">Fecha de Salida</th>
+        <th scope="col">Motivo</th>
+        <th scope="col">Visita a</th>
+        <th scope="col">Departamento</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- <tr *ngFor="let prop of filtrarDatos(); index as i"> -->
+      <tr *ngFor="let prop of registroF ?? registro; index as i">
+        <td>{{ i + 1 }}</td>
+        <td>{{ prop.nombresV }}</td>
+        <td>{{ prop.apellidosV }}</td>
+        <td>{{ prop.documentoV }}</td>
+        <td>
+          {{
+            prop.ifvehiculo
+              ? prop.marca + " " + prop.color + " " + prop.placa
+              : "N/A"
+          }}
+        </td>
+        <td>{{ prop.ifvehiculo ? prop.numero : "N/A" }}</td>
+        <td>{{ prop.ingreso }}</td>
+        <td>{{ prop.salida }}</td>
+        <td>{{ prop.motivo }}</td>
+        <td>{{ prop.nombres + " " + prop.apellidos }}</td>
+        <td>{{ prop.departamento }}</td>
+
+        <!-- <td>{{ prop.doc }}</td>
+          <td>{{ prop.telefono }}</td>
+          <td>{{ prop.fechaIngreso | date:'dd-MM-yyyy' }}</td>
+          <td>{{ prop.fechaSalida | date:'dd-MM-yyyy' }}</td>
+          <td>{{ prop.edificio }}</td> -->
+        <!-- <td>{{ strToDate(registro.ingreso) | date:'dd/MM/yyyy HH:mm:ss' }}</td>   -->
+        <!-- <td *ngIf="registro.nombresI == null" >{{registro.nombres}}</td> -->
+        <!-- <td>{{ prop.departamento }}</td>
+          <td>{{ prop.numeroParqueo }}</td>
+          <td>{{ prop.bodega }}</td>
+          <td>{{ prop.observaciones }}</td> -->
+        <!-- <td>
+            <button type="button" *ngIf="!registro.salida" class="btn btn-danger" (click)="registrarSalida(registro.id)">Registrar Salida</button>
+          </td> -->
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- <span>
+    <pre >1</pre>
+    <pre *ngFor="let registro of filteredData">{{registro | json}}</pre>
+  </span> -->
+</div>

@@ -1,0 +1,316 @@
+<div class="position-relative">
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">
+    Registro de Visitantes
+  </h1>
+  <br />
+</div>
+<br />
+<br />
+<div class="container">
+  <div
+    class="modal fade"
+    id="myModal"
+    tabindex="-1"
+    aria-labelledby="exampleModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Registro Visitante</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <div class="container-fluid">
+            <form
+              class="row g-3"
+              (ngSubmit)="guardarVisita()"
+              [formGroup]="visitaForm"
+            >
+              <div class="col-md-4">
+                <label class="form-label">*Nombres</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="nombres"
+                />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">*Apellidos</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="apellidos"
+                />
+              </div>
+              <div class="col-md-4">
+                <label for="documento" class="form-label">*Documento</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="documento"
+                />
+              </div>
+              <div class="col-md-4">
+                <label for="telefono" class="form-label">*Teléfono</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="telefono"
+                  id="telefono"
+                />
+              </div>
+              <div class="col-md-4">
+                <label for="tipo" class="form-label">*Tipo Visitante</label>
+                <select id="tipo" class="form-select" formControlName="tipo">
+                  <option>Visitante</option>
+                  <option>Trabajador eventual</option>
+                  <option>Trabajador asiduo</option>
+                  <option>Delivery</option>
+                </select>
+              </div>
+              <div class="col-md-4"></div>
+              <div
+                class="col-md-12"
+                *ngIf="visitaForm.value.tipo == 'Delivery'"
+              >
+                <label class="form-label">dirección</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="direccion"
+                />
+              </div>
+              <div class="col-md-4">
+                <div style="text-align: center">
+                  <div>
+                    <webcam
+                      [height]="250"
+                      [width]="250"
+                      [trigger]="triggerObservable"
+                      (imageCapture)="handleImage($event)"
+                      *ngIf="mostrarWebcam"
+                      [switchCamera]="nextWebcamObservable"
+                      [imageQuality]="1"
+                      (cameraSwitched)="cameraSwitched($event)"
+                      (initError)="handleInitError($event)"
+                    ></webcam>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <button
+                  type="button"
+                  class="btn btn-primary m-5"
+                  (click)="triggerCaptura()"
+                >
+                  Tomar foto
+                </button>
+                <div class="input-group mb-3">
+                  <input
+                    type="file"
+                    class="form-control"
+                    (change)="onFileSelected($event)"
+                    id="inputGroupFile02"
+                  />
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="snapshot" *ngIf="this.base64Image">
+                  <img [height]="200" [width]="250" [src]="this.base64Image" />
+                </div>
+              </div>
+              <!-- fin -->
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  (click)="reset()"
+                  data-bs-dismiss="modal"
+                >
+                  Close
+                </button>
+                <button
+                  type="submit"
+                  [disabled]="visitaForm.invalid"
+                  class="btn btn-primary"
+                >
+                  Guardar
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form
+    class="row g-3"
+    (ngSubmit)="registrarVisita()"
+    [formGroup]="registroVForm"
+  >
+    <div class="row row-cols-2">
+      <div class="col-8">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label"
+              >*Visitante:
+              <button
+                type="button"
+                (click)="openFormModal()"
+                class="btn btn-primary"
+              >
+                <i class="bi bi-plus-lg"></i></button
+            ></label>
+            <input
+              formControlName="documentoV"
+              list="datalistOptions"
+              class="form-control"
+              placeholder="Seleccionar una opción"
+            />
+            <button type="button" (click)="buscarV()" class="btn btn-primary">
+              <i class="bi bi-search"></i>
+            </button>
+            <datalist id="datalistOptions">
+              <option
+                *ngFor="let visita of visitas"
+                [value]="
+                  visita.documento +
+                  ' - ' +
+                  visita.nombres +
+                  ' ' +
+                  visita.apellidos
+                "
+              ></option>
+            </datalist>
+          </div>
+          <div
+            class="col-md-6"
+            style="
+              border-bottom-width: 1px;
+              margin-bottom: 11‒;
+              margin-top: 30px;
+            "
+          >
+            <label class="form-label">*Visita a:</label>
+            <input
+              formControlName="documento"
+              list="datalistOptions2"
+              class="form-control"
+              placeholder="Seleccionar una opción"
+            />
+            <button type="button" (click)="buscarD()" class="btn btn-primary">
+              <i class="bi bi-search"></i>
+            </button>
+            <datalist id="datalistOptions2">
+              <option
+                *ngFor="let unidad of listaFiltro"
+                [value]="
+                  unidad.ci +
+                  ' - ' +
+                  unidad.nombres +
+                  ' ' +
+                  unidad.apellidos +
+                  ' - ' +
+                  unidad.departamento
+                "
+              ></option>
+            </datalist>
+          </div>
+          <div class="col-md-6">
+            <label for="inputAddress" class="form-label">Departamento:</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="departamento"
+              [value]="depto()"
+              id="inputAddress"
+              placeholder=""
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="inputAddress" class="form-label">*Motivo:</label>
+            <input
+              type="text"
+              class="form-control"
+              id="inputAddress"
+              formControlName="motivo"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="snapshot" *ngIf="image()">
+          <img [height]="200" [width]="250" [src]="image()" />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <label for="inputAddress2" class="form-label">Tiene vehiculo</label><br />
+      <input
+        class="form-check-input"
+        type="checkbox"
+        formControlName="ifvehiculo"
+        id="gridCheck"
+      />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Placa del vehiculo</label>
+      <input formControlName="placa" type="text" class="form-control" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Marca</label>
+      <input formControlName="marca" type="text" class="form-control" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Color</label>
+      <input formControlName="color" type="text" class="form-control" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Parqueadero</label>
+      <select formControlName="parqueadero" class="form-select">
+        <option selected>Publico</option>
+        <option>Privado</option>
+      </select>
+    </div>
+    <div class="col-md-1">
+      <label for="inputCity" class="form-label">N°</label>
+      <input
+        type="number"
+        formControlName="numero"
+        class="form-control"
+        id="inputCity"
+      />
+    </div>
+
+    <div class="col-md-5">
+      <label for="exampleFormControlTextarea1" class="form-label"
+        >Observaciones</label
+      >
+      <textarea
+        formControlName="obs"
+        class="form-control"
+        id="exampleFormControlTextarea1"
+        rows="3"
+      ></textarea>
+    </div>
+    <div class="col-12">
+      <button
+        [disabled]="
+          registroVForm.invalid || registroVForm.get('departamento')?.invalid
+        "
+        type="submit"
+        class="btn btn-primary"
+      >
+        Registrar
+      </button>
+    </div>
+  </form>
+</div>

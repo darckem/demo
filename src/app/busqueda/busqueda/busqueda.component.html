@@ -1,0 +1,298 @@
+<div class="position-relative">
+  <br />
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">
+    Detalle de Busqueda
+  </h1>
+  <br />
+  <br />
+</div>
+<div class="container">
+  <form class="row g-3" (ngSubmit)="buscar()" [formGroup]="busquedaForm">
+    <!-- <form class="row g-3" (ngSubmit)="crearPdf()" [formGroup]="busquedaForm"> -->
+    <div class="col-2"></div>
+    <div class="col-8">
+      <div class="row justify-content-center">
+        <div class="col-auto">
+          <label class="col-form-label">BUSQUEDA:</label>
+        </div>
+        <div class="col-6">
+          <input
+            type="text"
+            formControlName="valor"
+            placeholder="busqueda"
+            class="form-control w-full"
+          />
+        </div>
+        <div class="col-auto">
+          <button
+            type="submit"
+            [disabled]="busquedaForm.invalid"
+            class="btn btn-primary"
+          >
+            Buscar
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="col-2"></div>
+    <div class="col-3"></div>
+    <div class="col-6" align="center">
+      <div class="form-check form-check-inline">
+        <input
+          class="form-check-input"
+          type="radio"
+          name="llave"
+          value="nombres"
+          id="inlineRadio1"
+          (change)="llave = 'nombres'"
+          checked
+        />
+        <label class="form-check-label" for="inlineRadio1">Nombres</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input
+          class="form-check-input"
+          type="radio"
+          name="llave"
+          id="inlineRadio2"
+          value="departamento"
+          (change)="llave = 'departamento'"
+        />
+        <label class="form-check-label" for="inlineRadio2">departamento</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input
+          class="form-check-input"
+          type="radio"
+          name="llave"
+          id="inlineRadio3"
+          value="placa"
+          (change)="llave = 'placa'"
+        />
+        <label class="form-check-label" for="inlineRadio3">placa</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input
+          class="form-check-input"
+          type="radio"
+          name="llave"
+          id="inlineRadio4"
+          value="fecha"
+          (change)="llave = 'fecha'"
+        />
+        <label class="form-check-label" for="inlineRadio4">fecha</label>
+      </div>
+    </div>
+    <div class="col-3"></div>
+  </form>
+  <br />
+
+  <ng-container *ngIf="prop">
+    <div class="position-relative">
+      <br />
+      <h2 class="position-absolute top-0 start-50 translate-middle-x">
+        Propietario
+      </h2>
+      <br />
+      <br />
+    </div>
+
+    <table class="table table table-striped table-hover">
+      <thead>
+        <tr>
+          <th scope="col">N°</th>
+          <th scope="col">Nombres</th>
+          <th scope="col">Apellidos</th>
+          <th scope="col">Documento</th>
+          <th scope="col">Telefono</th>
+          <th scope="col">Vehículo</th>
+          <th scope="col">Departamento</th>
+          <th scope="col">Fecha Ingreso</th>
+          <th scope="col">Fecha Salida</th>
+          <th scope="col">N° parqueo</th>
+          <th scope="col">N° de Bodega</th>
+          <th scope="col">Observaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let prop of prop; index as i">
+          <td>{{ i + 1 }}</td>
+          <td>{{ prop.nombres }}</td>
+          <td>{{ prop.apellidos }}</td>
+          <td>{{ prop.doc }}</td>
+          <td>{{ prop.telefono }}</td>
+          <td>
+            {{
+              prop.ifvehiculo
+                ? prop.marca + " " + prop.color + " " + prop.placa
+                : "N/A"
+            }}
+          </td>
+          <td>{{ prop.departamento }}</td>
+          <td>{{ prop.fechaIngreso | date : "dd-MM-yyyy" }}</td>
+          <td>{{ prop.fechaSalida | date : "dd-MM-yyyy" }}</td>
+          <td>{{ prop.numeroParqueo }}</td>
+          <td>{{ prop.bodega }}</td>
+          <td>{{ prop.observaciones }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <ng-container *ngIf="res">
+    <div class="position-relative">
+      <br />
+      <h2 class="position-absolute top-0 start-50 translate-middle-x">
+        Residentes
+      </h2>
+      <br />
+      <br />
+    </div>
+
+    <table class="table table table-striped table-hover">
+      <thead>
+        <tr>
+          <th scope="col">N°</th>
+          <th scope="col">Nombres</th>
+          <th scope="col">Apellidos</th>
+          <th scope="col">Documento</th>
+          <th scope="col">Departamento</th>
+          <th scope="col">Fecha de Ingreso</th>
+          <th scope="col">Fecha de Salida</th>
+          <th scope="col">Tipo</th>
+          <th scope="col">Vehículo</th>
+          <th scope="col">N° parqueo</th>
+          <th scope="col">Observaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let prop of res; index as i">
+          <td>{{ i + 1 }}</td>
+          <td>{{ prop.nombres }}</td>
+          <td>{{ prop.apellidos }}</td>
+          <td>{{ prop.docIdentidad }}</td>
+          <td>{{ prop.departamento }}</td>
+
+          <td>{{ prop.fechaIngreso | date : "dd-MM-yyyy" }}</td>
+          <td>
+            {{
+              prop.fechaSalida != ""
+                ? (prop.fechaSalida | date : "dd-MM-yyyy")
+                : "N/A"
+            }}
+          </td>
+          <td>
+            {{ ifTitular(prop.inquilino, prop.titular) }}
+          </td>
+          <td>
+            {{
+              prop.ifvehiculo
+                ? prop.marca + " " + prop.color + " " + prop.placa
+                : "N/A"
+            }}
+          </td>
+          <td>{{ prop.nroParqueo != null ? prop.nroParqueo : "N/A" }}</td>
+          <td>{{ prop.observaciones != null ? prop.observaciones : "N/A" }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <ng-container *ngIf="airBnb">
+    <div class="position-relative">
+      <br />
+      <h2 class="position-absolute top-0 start-50 translate-middle-x">
+        Airbnb
+      </h2>
+      <br />
+      <br />
+    </div>
+
+    <table class="table table table-striped table-hover">
+      <thead>
+        <tr>
+          <th scope="col">N°</th>
+          <th scope="col">Nombres</th>
+          <th scope="col">Apellidos</th>
+          <th scope="col">Documento</th>
+          <th scope="col">Telefono</th>
+          <th scope="col">Departamento</th>
+          <th scope="col">Vehículo</th>
+          <th scope="col">N° de Parqueo</th>
+          <th scope="col">Fecha de Ingreso</th>
+          <th scope="col">Fecha de Salida</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let prop of airBnb | sort; index as i">
+          <td>{{ i + 1 }}</td>
+          <td>{{ prop.nombres }}</td>
+          <td>{{ prop.apellidos }}</td>
+          <td>{{ prop.docIdentidad }}</td>
+          <td>{{ prop.telefono }}</td>
+          <td>{{ prop.departamento }}</td>
+          <td>
+            {{
+              prop.ifvehiculo
+                ? prop.marca + " " + prop.color + " " + prop.placa
+                : "N/A"
+            }}
+          </td>
+          <td>{{ prop.ifvehiculo ? prop.nroParqueo : "N/A" }}</td>
+          <td>{{ prop.ingreso }}</td>
+          <td>{{ prop.salida }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <ng-container *ngIf="ingresos">
+    <div class="position-relative">
+      <br />
+      <h2 class="position-absolute top-0 start-50 translate-middle-x">
+        Ingresos
+      </h2>
+      <br />
+      <br />
+    </div>
+
+    <table class="table table table-striped table-hover">
+      <thead>
+        <tr>
+          <th scope="col">N°</th>
+          <th scope="col">Nombres</th>
+          <th scope="col">Apellidos</th>
+          <th scope="col">Documento</th>
+          <th scope="col">Vehículo</th>
+          <th scope="col">N° de Parqueo</th>
+          <th scope="col">Fecha de Ingreso</th>
+          <th scope="col">Fecha de Salida</th>
+          <th scope="col">Motivo</th>
+          <th scope="col">Visita a</th>
+          <th scope="col">Departamento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let prop of ingresos | sort; index as i">
+          <td>{{ i + 1 }}</td>
+          <td>{{ prop.nombresV }}</td>
+          <td>{{ prop.apellidosV }}</td>
+          <td>{{ prop.documentoV }}</td>
+          <td>
+            {{
+              prop.ifvehiculo
+                ? prop.marca + " " + prop.color + " " + prop.placa
+                : "N/A"
+            }}
+          </td>
+          <td>{{ prop.ifvehiculo ? prop.numero : "N/A" }}</td>
+          <td>{{ prop.ingreso }}</td>
+          <td>{{ prop.salida }}</td>
+          <td>{{ prop.motivo }}</td>
+          <td>{{ prop.nombres + " " + prop.apellidos }}</td>
+          <td>{{ prop.departamento }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+</div>

@@ -1,0 +1,33 @@
+<div class="container">
+  <div class="row center">
+    <img
+      class="imagen text-center"
+      style="height: 250px; width: auto"
+      src="assets/logo.png"
+      alt=""
+      srcset=""
+    />
+    <h1 class="text-center">Estadística de Visitas</h1>
+    <div class="col-3 d-flex align-items-center">
+      <table class="table table-sm align-middle table-striped table-hover">
+        <tbody>
+          <tr>
+            <td scope="row">Visitas en transcurso</td>
+            <td scope="row">{{ visitasDia()[1] }}</td>
+          </tr>
+          <tr>
+            <td scope="row">Visitas finalizadas</td>
+            <td scope="row">{{ visitasDia()[2] }}</td>
+          </tr>
+          <tr>
+            <td scope="row">Visitas Totales</td>
+            <td scope="row">{{ visitasDia()[0] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-3 d-flex align-items-center">
+      <div style="width: 360px"><canvas id="ctx"></canvas></div>
+    </div>
+  </div>
+</div>

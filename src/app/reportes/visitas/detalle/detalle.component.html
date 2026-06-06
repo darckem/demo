@@ -1,0 +1,160 @@
+<div class="container">
+  <div class="position-relative">
+    <br />
+    <h1 class="position-absolute top-0 start-50 translate-middle-x">
+      Reporte detallado de Visitantes
+    </h1>
+    <br />
+  </div>
+  <br />
+  <br />
+
+  <form class="row g-3" (ngSubmit)="buscar()" [formGroup]="busquedaForm">
+    <div class="col-2"></div>
+    <div class="col-8">
+      <div class="row justify-content-center">
+        <div class="col-auto">
+          <label class="col-form-label">BUSQUEDA:</label>
+        </div>
+        <div class="col-6">
+          <input
+            type="text"
+            formControlName="busqueda"
+            list="datalistOptions2"
+            placeholder="Buscar Visitante"
+            class="form-control w-full"
+          />
+          <datalist id="datalistOptions2">
+            <option
+              *ngFor="let visita of visitantes"
+              [value]="
+                visita.documento +
+                ' - ' +
+                visita.nombres +
+                ' ' +
+                visita.apellidos
+              "
+            ></option>
+          </datalist>
+        </div>
+
+        <div class="col-auto">
+          <button type="submit" class="btn btn-primary">Buscar</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-2"></div>
+  </form>
+  <br />
+  <br />
+  <ng-container *ngIf="this.visita.documento">
+    <form (ngSubmit)="actualizar()" [formGroup]="visitaForm">
+      <div class="row row-cols-2">
+        <div class="col-9">
+          <div class="row">
+            <div class="col-4">
+              <label class="form-label">Nombres</label>
+              <input
+                type="text"
+                formControlName="nombres"
+                class="form-control"
+              />
+            </div>
+            <div class="col-4">
+              <label class="form-label">Apellidos</label>
+              <input
+                type="text"
+                formControlName="apellidos"
+                class="form-control"
+              />
+            </div>
+            <div class="col-4">
+              <label class="form-label">N° de Documento</label>
+              <input
+                type="text"
+                formControlName="documento"
+                class="form-control"
+              />
+            </div>
+          </div>
+          <br />
+          <div class="row">
+            <div class="col-4">
+              <label class="form-label">Telefono</label>
+              <input
+                type="text"
+                formControlName="telefono"
+                class="form-control"
+              />
+            </div>
+            <div class="col-4">
+              <label class="form-label">Tipo</label>
+              <input type="text" formControlName="tipo" class="form-control" />
+            </div>
+          </div>
+          <br />
+          <div class="col-12" *ngIf="this.visita.direccion">
+            <label class="form-label">Dirección</label>
+            <input
+              type="text"
+              formControlName="direccion"
+              class="form-control"
+            />
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="col">
+            <img
+              [src]="this.base64Image ? this.base64Image : this.visita.foto"
+              [height]="250"
+              [width]="250"
+              [alt]="
+                this.visitaForm.value.nombres + this.visitaForm.value.apellidos
+              "
+            />
+          </div>
+          <div *ngIf="this.modificando == true">
+            <div class="input-group mb-3">
+              <input
+                type="file"
+                class="form-control"
+                (change)="onFileSelected($event)"
+                id="inputGroupFile"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <br />
+      <!-- <div class="row">
+        <div class="col-4">5</div>
+        <div class="col-4">5</div>
+        <div class="col-4">5</div>
+      </div> -->
+      <br />
+      <div class="row">
+        <div class="col-6">
+          <button type="button" (click)="crearPdf()" class="btn btn-primary">
+            Imprimir
+          </button>
+        </div>
+        <div class="col-3">
+          <div *ngIf="this.user == 'brendan_lujan@pretoria.com.bo'">
+            <button type="submit" class="btn btn-danger">Modificar</button>
+          </div>
+        </div>
+        <div class="col-3">
+          <div *ngIf="this.modificando == true">
+            <button
+              type="button"
+              (click)="updateVisita()"
+              class="btn btn-success"
+            >
+              Guardar
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </ng-container>
+</div>

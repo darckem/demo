@@ -1,0 +1,377 @@
+<div class="container">
+  <h1 class="text-center">Novedades</h1>
+  <br />
+  <div class="row justify-content-end">
+    <div class="col-2">
+      <button
+        type="button"
+        class="btn btn-lg btn-primary"
+        data-bs-toggle="modal"
+        (click)="reset()"
+        data-bs-target="#staticBackdrop"
+      >
+        <i class="bi bi-plus-lg"></i> Nueva
+      </button>
+    </div>
+  </div>
+  <br />
+  <div class="table-responsives">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Fecha</th>
+          <th scope="col">Lugar</th>
+          <th scope="col">Asunto</th>
+          <!-- <th scope="col">Antecedentes</th>
+          <th scope="col">Problema</th>
+          <th scope="col">Solución</th> -->
+          <th scope="col">Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let novedad of lista; let i = index">
+          <td scope="row">
+            {{ i + 1 }}
+          </td>
+          <td>{{ novedad.fechaInicio }}</td>
+          <td>{{ novedad.lugar }}</td>
+          <td>{{ novedad.asunto }}</td>
+          <!-- <td>{{ novedad.antecedentes }}</td>
+          <td>{{ novedad.problema }}</td>
+          <td>{{ novedad.solucion }}</td> -->
+          <td>
+            <ng-container *ngIf="novedad.estado">
+              <div class="row">
+                <div class="col">
+                  <button
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#ver"
+                    (click)="modalVer(novedad)"
+                    class="btn btn-success"
+                  >
+                    Ver
+                  </button>
+                </div>
+                <div class="col">
+                  <button
+                    type="button"
+                    (click)="imprimir(novedad)"
+                    class="btn btn-primary"
+                  >
+                    Imprimir
+                  </button>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="!novedad.estado">
+              <div class="row">
+                <div class="col">
+                  <button
+                    type="button"
+                    (click)="modalContinuar(novedad)"
+                    class="btn btn-success"
+                  >
+                    Continuar
+                  </button>
+                </div>
+                <div class="col">
+                  <button
+                    type="button"
+                    (click)="finalizar(novedad.id!)"
+                    class="btn btn-danger"
+                  >
+                    Finalizar
+                  </button>
+                </div>
+              </div>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Registro -->
+<div
+  class="modal fade"
+  id="staticBackdrop"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  tabindex="-1"
+  aria-labelledby="staticBackdropLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">
+          Registrar Novedad
+        </h1>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form class="row g-3" [formGroup]="formNovedad">
+          <div class="col-md-6">
+            <label for="asunto" class="form-label">Asunto</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="asunto"
+              id="asunto"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="lugar" class="form-label">Lugar</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="lugar"
+              id="lugar"
+            />
+          </div>
+          <div class="col-md-12">
+            <label for="antecedentes" class="form-label">Antecedentes</label>
+            <textarea
+              style="height: 125px"
+              class="form-control"
+              id="antecedentes"
+              formControlName="antecedentes"
+            ></textarea>
+          </div>
+          <div class="col-md-12">
+            <label for="problema" class="form-label">Problema</label>
+            <textarea
+              style="height: 125px"
+              class="form-control"
+              id="problema"
+              formControlName="problema"
+            ></textarea>
+          </div>
+          <div class="col-md-12">
+            <label for="solucion" class="form-label">Solución</label>
+            <textarea
+              style="height: 125px"
+              class="form-control"
+              id="solucion"
+              formControlName="solucion"
+            ></textarea>
+          </div>
+        </form>
+      </div>
+      <br />
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Cerrar
+        </button>
+        <button
+          [disabled]="this.formNovedad.invalid || this.procesandoAccion"
+          type="button"
+          (click)="registrarNovedad()"
+          class="btn btn-primary"
+        >
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Continuar -->
+<div
+  class="modal fade"
+  id="continuar"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  tabindex="-1"
+  aria-labelledby="continuarLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="continuarLabel">Actualizar Novedad</h1>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form class="row g-3" [formGroup]="formNovedad">
+          <div class="col-md-6">
+            <label for="asunto" class="form-label">Asunto</label>
+            <input
+              readonly
+              type="text"
+              class="form-control"
+              formControlName="asunto"
+              id="asunto"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="lugar" class="form-label">Lugar</label>
+            <input
+              readonly
+              type="text"
+              class="form-control"
+              formControlName="lugar"
+              id="lugar"
+            />
+          </div>
+          <div class="col-md-12">
+            <label for="antecedentes" class="form-label">Antecedentes</label>
+            <textarea
+              readonly
+              class="form-control"
+              id="antecedentes"
+              formControlName="antecedentes"
+              style="height: 125px"
+            ></textarea>
+          </div>
+          <div class="col-md-12">
+            <label for="problema" class="form-label">Problema</label>
+            <textarea
+              readonly
+              class="form-control"
+              id="problema"
+              formControlName="problema"
+              style="height: 125px"
+            ></textarea>
+          </div>
+          <div class="col-md-12">
+            <label for="solucion" class="form-label">Solución</label>
+            <textarea
+              class="form-control"
+              disabled
+              id="solucion"
+              style="height: 125px"
+              >{{ this.novedad.solucion }}</textarea
+            >
+          </div>
+          <div class="col-md-12">
+            <label for="solucion" class="form-label">Solución</label>
+            <textarea
+              class="form-control"
+              id="solucion"
+              formControlName="solucion"
+            ></textarea>
+          </div>
+        </form>
+      </div>
+      <br />
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Cerrar
+        </button>
+        <button
+          [disabled]="!this.formNovedad.get('solucion')!.value"
+          type="button"
+          (click)="continuar(novedad)"
+          class="btn btn-primary"
+        >
+          Actualizar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Ver -->
+<div
+  class="modal fade"
+  id="ver"
+  data-bs-keyboard="false"
+  tabindex="-1"
+  aria-labelledby="verLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="verLabel">Novedad</h1>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form class="row g-3" [formGroup]="formNovedad">
+          <div class="col-md-6">
+            <label for="asunto" class="form-label">Asunto</label>
+            <input
+              readonly
+              type="text"
+              class="form-control"
+              formControlName="asunto"
+              id="asunto"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="lugar" class="form-label">Lugar</label>
+            <input
+              readonly
+              type="text"
+              class="form-control"
+              formControlName="lugar"
+              id="lugar"
+            />
+          </div>
+          <div class="col-md-12">
+            <label for="antecedentes" class="form-label">Antecedentes</label>
+            <textarea
+              readonly
+              class="form-control"
+              id="antecedentes"
+              formControlName="antecedentes"
+              style="height: 125px"
+            ></textarea>
+          </div>
+          <div class="col-md-12">
+            <label for="problema" class="form-label">Problema</label>
+            <textarea
+              readonly
+              class="form-control"
+              id="problema"
+              formControlName="problema"
+              style="height: 125px"
+            ></textarea>
+          </div>
+          <div class="col-md-12">
+            <label for="solucion" class="form-label">Solución</label>
+            <textarea
+              readonly
+              class="form-control"
+              id="solucion"
+              formControlName="solucion"
+              style="height: 125px"
+            ></textarea>
+          </div>
+        </form>
+      </div>
+      <br />
+      <!-- <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Cerrar
+        </button>
+        <button
+          type="button"
+          (click)="continuar(novedad)"
+          class="btn btn-primary"
+        >
+          Actualizar
+        </button>
+      </div> -->
+    </div>
+  </div>
+</div>

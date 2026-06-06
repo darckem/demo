@@ -1,0 +1,89 @@
+<div class="position-relative">
+  <br>
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">Registro de Correspondencia</h1>
+  <br>
+</div>
+<br>
+<div class="container">
+  <br>
+  <form class="row g-2" (ngSubmit)="registrarPaquete()" [formGroup]="paqueteForm">
+    <div class="col">
+      <legend class="h3">Remitente</legend>
+      <div class="row">
+        <div class="col-10">
+          <label class="form-label">*Nombre</label>
+          <input type="text" formControlName="nombreRemitente" class="form-control"/>
+        </div>
+        <div class="col-10">
+          <label class="form-label">Celular</label>
+          <input type="number" formControlName="numeroRemitente" class="form-control"/>
+        </div>
+      </div>
+      <br>
+      <legend class="h3">Paquete</legend>
+      <div class="col-12">
+        <div class="row g-3">
+          <div class="col-4">
+            <label class="form-label">*Estado</label>
+            <select formControlName="estado" class="form-select">
+              <option selected>Recibido</option>
+              <option>En tránsito</option>
+            </select>
+          </div>
+          <div class="col-8"></div>
+          <div class="col-10">
+            <!-- <label class="form-label">*Descripción</label>
+            <input type="text" formControlName="descripcion" class="form-control"/> -->
+            <label for="exampleFormControlTextarea1" class="form-label">*Descripción</label>
+            <textarea class="form-control" formControlName="descripcion" id="exampleFormControlTextarea1" rows="3"></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" [disabled]="this.paqueteForm.invalid || this.procesandoAccion" class="btn btn-primary btn-lg">Registrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <legend class="h3">Destinatario</legend>
+      
+      <div class="col-10">
+        <label class="form-label">*Nombre</label>
+        <input type="text" formControlName="nombreDestinatario" class="form-control"/>
+      </div>
+      <div class="col-10">
+        <label class="form-label">Celular</label>
+        <input type="number" formControlName="numeroDestinatario" class="form-control"/>
+      </div>
+      <br>
+      <legend class="h5">Administrador</legend>
+      <div class="col-10">
+        <label class="form-label">*Nombre</label>
+        <input type="text" formControlName="nombreAdministrador" class="form-control"/>
+        </div>
+        <div class="col-10">
+          <label class="form-label">Celular</label>
+          <input type="number" formControlName="numeroAdministrador" class="form-control"/>
+        </div>
+     
+    </div>
+    <!-- <div class="col-12">
+      <legend class="h3">Paquete</legend>
+      <div class="row g-3">
+        <div class="col-2">
+          <label class="form-label">*Estado</label>
+          <select formControlName="estado" class="form-select">
+            <option selected>Recibido</option>
+            <option>En tránsito</option>
+          </select>
+        </div>
+        <div class="col-9">
+          <label class="form-label">*Descripción</label>
+          <input type="text" formControlName="descripcion" class="form-control"/>
+        </div>
+        <div class="col-12">
+          <button type="submit" [disabled]="this.paqueteForm.invalid || this.procesandoAccion" class="btn btn-primary btn-lg">Registrar</button>
+        </div>
+      </div>
+    </div> -->
+  </form>
+</div>

@@ -1,0 +1,366 @@
+<nav
+  class="navbar navbar-expand-lg bg-body-secondary fixed-top sticky-top"
+  data-bs-theme="dark"
+  style="background-color: #252359 !important"
+>
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <img
+        src="assets/logo.png"
+        alt="Logo"
+        width="33"
+        height="35"
+        class="d-inline-block align-text-top"
+      />
+      Pretoria S.R.L.
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            routerLinkActive="active"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            REGISTRO
+          </a>
+          <ul
+            class="dropdown-menu"
+            style="background-color: #252359 !important"
+          >
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="unidades/propietario"
+                >PROPIETARIO</a
+              >
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="unidades/residentes"
+                >RESIDENTES</a
+              >
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="visitas/registro"
+                >VISITAS</a
+              >
+            </li>
+          </ul>
+        </li>
+        <!-- inicio -->
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            routerLinkActive="active"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            AIRBNB
+          </a>
+          <ul
+            class="dropdown-menu"
+            style="background-color: #252359 !important"
+          >
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="airbnb/registro"
+                >REGISTRO</a
+              >
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="airbnb/lista"
+                >LISTA</a
+              >
+            </li>
+          </ul>
+        </li>
+        <!-- fin -->
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            routerLinkActive="active"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            REPORTES
+          </a>
+          <ul
+            class="dropdown-menu"
+            style="background-color: #252359 !important"
+          >
+            <li class="nav-item dropend">
+              <a
+                class="nav-link dropdown-toggle"
+                routerLinkActive="active"
+                routerLink="mensajeria/registro"
+                >PROPIETARIOS
+              </a>
+              <ul
+                class="dropdown-menu"
+                style="background-color: #252359 !important"
+              >
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLinkActive="active"
+                    routerLink="reportes/propietarios/general"
+                    >General</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLinkActive="active"
+                    routerLink="reportes/propietarios/detalle"
+                    >Detallado</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropend">
+              <a
+                class="nav-link dropdown-toggle"
+                routerLinkActive="active"
+                routerLink="mensajeria/registro"
+                >RESIDENTES
+              </a>
+              <ul
+                class="dropdown-menu"
+                style="background-color: #252359 !important"
+              >
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLinkActive="active"
+                    routerLink="reportes/residentes/general"
+                    >General</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLinkActive="active"
+                    routerLink="reportes/residentes/detalle"
+                    >Detallado</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropend">
+              <a
+                class="nav-link dropdown-toggle"
+                routerLinkActive="active"
+                routerLink="mensajeria/registro"
+                >VISITANTES
+              </a>
+              <ul
+                class="dropdown-menu"
+                style="background-color: #252359 !important"
+              >
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLinkActive="active"
+                    routerLink="reportes/visitas/general"
+                    >General</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLinkActive="active"
+                    routerLink="reportes/visitas/detalle"
+                    >Detallado</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <!-- inicio -->
+            <li class="nav-item dropend">
+              <a
+                class="nav-link dropdown-toggle"
+                routerLinkActive="active"
+                routerLink="mensajeria/registro"
+                >AIRBNB
+              </a>
+              <ul
+                class="dropdown-menu"
+                style="background-color: #252359 !important"
+              >
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLinkActive="active"
+                    routerLink="reportes/airbnb/general"
+                    >General</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLinkActive="active"
+                    routerLink="reportes/airbnb/detalle"
+                    >Detallado</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <!-- fin -->
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="reportes/ingresos"
+                >INGRESOS</a
+              >
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="reportes/eventos"
+                >EVENTOS</a
+              >
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="reportes/correspondencia"
+                >CORRESPONDENCIA</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            routerLinkActive="active"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            CORRESPONDENCIA
+          </a>
+          <ul
+            class="dropdown-menu"
+            style="background-color: #252359 !important"
+          >
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="mensajeria/registro"
+                >REGISTRO</a
+              >
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="mensajeria/lista"
+                >LISTA</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLinkActive="active"
+            routerLink="visitas/lista"
+            >ESTADOS DE VISITAS</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="busqueda"
+            >BUSQUEDA</a
+          >
+        </li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            routerLinkActive="active"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            EVENTOS
+          </a>
+          <ul
+            class="dropdown-menu"
+            style="background-color: #252359 !important"
+          >
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="reservas/registro"
+                >REGISTRO</a
+              >
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLinkActive="active"
+                routerLink="reservas/lista"
+                >LISTA</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="rondas"
+            >RONDAS</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="novedades"
+            >NOVEDADES</a
+          >
+        </li>
+      </ul>
+      <span class="navbar-text fw-bold">Usuario: </span>
+      <span style="color: #252359 !important">-</span>
+      <span class="navbar-text">
+        {{ getUsr() }}
+      </span>
+      <span style="color: #252359 !important">--</span>
+      <button type="button" class="btn btn-danger" (click)="salir()">
+        Cerrar sesion
+      </button>
+    </div>
+  </div>
+</nav>

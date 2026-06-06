@@ -1,0 +1,200 @@
+<div class="container">
+    <div class="position-relative">
+      <br />
+      <h1 class="position-absolute top-0 start-50 translate-middle-x">
+        Reporte detallado de Airbnb
+      </h1>
+      <br />
+    </div>
+    <br />
+    <br />
+  
+    <form class="row g-3" (ngSubmit)="buscar()" [formGroup]="busquedaForm">
+      <div class="col-2"></div>
+      <div class="col-8">
+        <div class="row justify-content-center">
+          <div class="col-auto">
+            <label class="col-form-label">BUSQUEDA:</label>
+          </div>
+          <div class="col-6">
+            <input
+              type="text"
+              formControlName="busqueda"
+              list="datalistOptions2"
+              placeholder="Buscar Residente"
+              class="form-control w-full"
+            />
+            <datalist id="datalistOptions2">
+              <option
+                *ngFor="let residente of airbnbs"
+                [value]="
+                  residente.docIdentidad +
+                  ' - ' +
+                  residente.nombres +
+                  ' ' +
+                  residente.apellidos
+                "
+              ></option>
+            </datalist>
+          </div>
+  
+          <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-2"></div>
+    </form>
+    <br />
+    <br />
+    <ng-container *ngIf=this.airbnb.docIdentidad>
+      <form (ngSubmit)="actualizar()" [formGroup]="airbnbForm">
+        <div class="row row-cols-2">
+          <div class="col-9">
+            <div class="row">
+              <div class="col-4">
+                <label class="form-label">Nombres</label>
+                <input
+                  type="text"
+                  formControlName="nombres"
+                  class="form-control"
+                />
+              </div>
+              <div class="col-4">
+                <label class="form-label">Apellidos</label>
+                <input
+                  type="text"
+                  formControlName="apellidos"
+                  class="form-control"
+                />
+              </div>
+              <div class="col-4">
+                <label class="form-label">N° de Documento</label>
+                <input type="text" formControlName="docIdentidad" class="form-control" />
+              </div>
+            </div>
+            <br />
+            <div class="row">
+              <div class="col-4">
+                <label class="form-label">Telefono</label>
+                <input
+                  type="text"
+                  formControlName="telefono"
+                  class="form-control"
+                />
+              </div>
+              <div class="col-4">
+                <label class="form-label">Correo electronico</label>
+                <input
+                  type="text"
+                  formControlName="correoElectronico"
+                  class="form-control"
+                />
+              </div>
+              <!-- <div class="col-4">
+                <label class="form-label">Edificio</label>
+                <input
+                  type="text"
+                  formControlName="edificio"
+                  class="form-control"
+                />
+              </div> -->
+            </div>
+            <br />
+            <div class="row" *ngIf="airbnb.placa">
+              <div class="col-4">
+                <label class="form-label">Marca del vehiculo</label>
+                <input type="text" formControlName="marca" class="form-control" />
+              </div>
+              <div class="col-4">
+                <label class="form-label">Color del vehiculo</label>
+                <input type="text" formControlName="color" class="form-control" />
+              </div>
+              <div class="col-4">
+                <label class="form-label">Placa del vehiculo</label>
+                <input type="text" formControlName="placa" class="form-control" />
+              </div>
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="col">
+              <img
+                [src]= this.airbnb.foto
+                [height]="250"
+                [width]="250"
+                [alt]=this.airbnb.nombres
+              />
+            </div>
+          </div>
+        </div>
+        <br />
+        <div class="row">
+          <div class="col-2">
+            <label class="form-label">Departamento</label>
+            <input
+              type="text"
+              formControlName="departamento"
+              class="form-control"
+            />
+          </div>
+          <!-- <div class="col-2">
+            <label class="form-label">Extencion</label>
+            <input type="text" formControlName="extencion" class="form-control" />
+          </div> -->
+          <div class="col-1">
+            <!-- <label for="inputAddress2" class="form-label">Inquilino</label><br> -->
+            <!-- <input type="text" class="form-control" id="inputAddress2" placeholder="Apartment, studio, or floor"> -->
+            <!-- <input class="form-check-input" type="checkbox" formControlName="inquilino" id="gridCheck"> -->
+          </div>
+          <div class="col-1">
+            <label for="inputAddress2" class="form-label">Titular</label><br>
+            <!-- <input type="text" class="form-control" id="inputAddress2" placeholder="Apartment, studio, or floor"> -->
+            <input class="form-check-input" type="checkbox" formControlName="titular" id="gridCheck">
+          </div>
+          <div class="col-2">
+            <label class="form-label">Fecha de Ingreso</label>
+            <input
+              type="text"
+              formControlName="ingreso"
+              class="form-control"
+            />
+          </div>
+          <div class="col-2">
+            <label class="form-label">Fecha de Salida</label>
+            <input
+              type="text"
+              formControlName="salida"
+              class="form-control"
+            />
+          </div>
+          <div class="col-2">
+            <label class="form-label">N° de Parqueo</label>
+            <input
+              type="text"
+              formControlName="numeroParqueo"
+              class="form-control"
+            />
+          </div>
+          <div class="col-2">
+            <label class="form-label">N° de Bodega</label>
+            <input type="text" formControlName="bodega" class="form-control" />
+          </div>
+        </div>
+        <!-- <div class="row">
+          <div class="col-4">5</div>
+          <div class="col-4">5</div>
+          <div class="col-4">5</div>
+        </div> -->
+        <br>
+        <div class="row">
+          <div class="col-6">
+            <button type="button" (click)="crearPdf()" class="btn btn-primary">Imprimir</button>
+          </div>
+          <div class="col-6">
+            <button type="button" class="btn btn-danger">Modificar</button>
+          </div>
+        </div>
+      </form>
+    </ng-container>
+  </div>
+  

@@ -1,0 +1,206 @@
+<div class="position-relative">
+  <br />
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">
+    Registro de Propietarios
+  </h1>
+  <br />
+</div>
+<br />
+<div class="container">
+  <form class="row g-3" (ngSubmit)="guardar()" [formGroup]="propietarioForm">
+    <div class="row row-cols-2">
+      <div class="col-9">
+        <legend class="h3">Unidad</legend>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label for="edificio" class="form-label">*Edificio</label>
+            <input
+              type="text"
+              formControlName="edificio"
+              class="form-control"
+              id="edificio"
+            />
+          </div>
+          <div class="col-md-3">
+            <label for="departamento" class="form-label">*Departamento</label>
+            <input
+              type="text"
+              formControlName="departamento"
+              class="form-control"
+              id="departamento"
+            />
+          </div>
+          <div class="col-md-3">
+            <label for="extencion" class="form-label">Extensión</label>
+            <input
+              type="text"
+              formControlName="extension"
+              class="form-control"
+              id="extencion"
+            />
+          </div>
+          <div class="col-md-3">
+            <label for="tipo" class="form-label">Tipo</label>
+            <select
+              class="form-select"
+              aria-label="Tipo"
+              formControlName="tipo"
+            >
+              <option value="Residencial">Residencial</option>
+              <option value="Anticretico">Anticretico</option>
+              <option value="Alquiler">Alquiler</option>
+              <option value="AirBnb">AirBnb</option>
+            </select>
+          </div>
+        </div>
+
+        <legend class="h3">Propietario</legend>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label for="nombres" class="form-label">*Nombres</label>
+            <input
+              type="text"
+              formControlName="nombres"
+              class="form-control"
+              id="nombres"
+            />
+          </div>
+          <div class="col-md-3">
+            <label for="apellidos" class="form-label">*Apellidos</label>
+            <input
+              type="text"
+              formControlName="apellidos"
+              class="form-control"
+              id="apellidos"
+            />
+          </div>
+          <div class="col-md-3">
+            <label for="basic-url" class="form-label"
+              >*Documento de identidad</label
+            >
+            <input type="text" formControlName="doc" class="form-control" />
+          </div>
+          <div class="col-md-3">
+            <label for="basic-url" class="form-label">*Fecha de Ingreso</label>
+            <input
+              type="date"
+              formControlName="fechaIngreso"
+              class="form-control"
+            />
+          </div>
+          <div class="col-3">
+            <label for="telefono" class="form-label">*Telefono</label>
+            <input
+              type="text"
+              formControlName="telefono"
+              class="form-control"
+              id="telefono"
+              placeholder=""
+            />
+          </div>
+          <div class="col-3">
+            <label class="form-label">*correo electronico</label>
+            <input
+              type="email"
+              formControlName="correo"
+              class="form-control"
+              placeholder=""
+            />
+          </div>
+          <div class="col-md-3">
+            <label for="inputCity" class="form-label">N° de parqueos</label>
+            <input
+              type="text"
+              formControlName="numeroParqueo"
+              class="form-control"
+              id="inputCity"
+              placeholder="Ej: 15-16-17"
+            />
+          </div>
+          <div class="col-3">
+            <label class="form-label">N° de bodega</label>
+            <input
+              type="text"
+              formControlName="bodega"
+              class="form-control"
+              placeholder="Ej: 15-16-17"
+            />
+          </div>
+          <div class="col-md-2">
+            <label for="inputAddress2" class="form-label">Tiene vehiculo</label
+            ><br />
+            <!-- <input type="text" class="form-control" id="inputAddress2" placeholder="Apartment, studio, or floor"> -->
+            <input
+              class="form-check-input"
+              type="checkbox"
+              formControlName="ifvehiculo"
+              id="gridCheck"
+            />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Placa del vehiculo</label>
+            <input formControlName="placa" type="text" class="form-control" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Marca</label>
+            <input formControlName="marca" type="text" class="form-control" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Color</label>
+            <input formControlName="color" type="text" class="form-control" />
+          </div>
+        </div>
+
+        <div class="col-12">
+          <br />
+          <button
+            [disabled]="this.propietarioForm.invalid || this.procesandoAccion"
+            type="submit"
+            class="btn btn-primary btn-lg"
+          >
+            Registrar
+          </button>
+        </div>
+      </div>
+      <div class="col-3">
+        <div style="text-align: center">
+          <div>
+            <webcam
+              [height]="250"
+              [width]="250"
+              [trigger]="triggerObservable"
+              (imageCapture)="handleImage($event)"
+              *ngIf="mostrarWebcam"
+              [switchCamera]="nextWebcamObservable"
+              [imageQuality]="1"
+              (cameraSwitched)="cameraSwitched($event)"
+              (initError)="handleInitError($event)"
+            ></webcam>
+
+            <button
+              type="button"
+              class="btn btn-primary m-5"
+              (click)="triggerCaptura()"
+            >
+              Tomar foto
+            </button>
+            <div class="input-group mb-3">
+              <input
+                type="file"
+                class="form-control"
+                (change)="onFileSelected($event)"
+                id="inputGroupFile02"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="snapshot" *ngIf="imagenWebcam"> -->
+        <div class="snapshot" *ngIf="this.base64Image">
+          <img [height]="200" [width]="250" [src]="this.base64Image" />
+          <!-- <img [height]="200" [width]="250" [src]="getSelectedFileUrl()" /> -->
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

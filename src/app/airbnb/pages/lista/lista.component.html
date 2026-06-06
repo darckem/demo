@@ -1,0 +1,63 @@
+<div class="position-relative">
+  <br />
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">
+    Airbnb en curso
+  </h1>
+  <br />
+</div>
+<br />
+<form class="row g-3" [formGroup]="busquedaForm">
+  <div class="col-md-2"></div>
+  <div class="col-md-8">
+    <div class="row justify-content-center">
+      <div class="col-auto">
+        <label class="col-form-label">BUSQUEDA:</label>
+      </div>
+      <div class="col-4">
+        <input
+          type="text"
+          formControlName="buscar"
+          placeholder="Filtrar"
+          class="form-control w-full"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="col-md-2"></div>
+</form>
+<br />
+<div class="container">
+  <table class="table table table-striped table-hover">
+    <thead>
+      <tr>
+        <th scope="col">N° Documento</th>
+        <th scope="col">Nombres</th>
+        <th scope="col">Apellidos</th>
+        <th scope="col">Departamento</th>
+        <th scope="col">Fecha de Ingreso</th>
+        <th scope="col">Fecha de Salida</th>
+        <th scope="col">Accion</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let registro of filtrarDatos() | sort">
+        <td>{{ registro.docIdentidad }}</td>
+        <td>{{ registro.nombres }}</td>
+        <td>{{ registro.apellidos }}</td>
+        <td>{{ registro.departamento }}</td>
+        <td>{{ registro.ingreso }}</td>
+        <td>{{ registro.salida }}</td>
+        <td>
+          <button
+            type="button"
+            *ngIf="!registro.salida"
+            class="btn btn-danger"
+            (click)="registrarSalida(registro.id)"
+          >
+            Registrar Salida
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

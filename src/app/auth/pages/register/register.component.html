@@ -1,0 +1,25 @@
+<body class="fixed-top">
+  <div class="center">
+    <form (ngSubmit)="registrarUsuario()" [formGroup]="registerForm">
+      <h1 class="col text-center tc">Seguridad Privada</h1>
+      <h1 class="col text-center tc">Pretoria S.R.L.</h1>
+      <img class="imagen text-center" src="assets/logo.png" alt="" srcset="">
+      <h1 class="col text-center tc">Registro de Usuarios</h1>
+      <div class="col">
+        <label class="form-label fs-3 tc">Usuario</label>
+        <input type="email" formControlName="email" class="form-control" aria-describedby="emailHelp">
+      </div>
+      <div class="col">
+        <label class="form-label fs-3 tc">Contraseña</label>
+        <input type="password" formControlName="password" class="form-control" id="exampleInputPassword1">
+        <div id="emailHelp" class="fs-5 form-text">minimo de 6 caracteres</div>
+      </div>
+      <br>
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <button type="submit" class="btn btn-primary btn-lg fs-4">Registrar</button>
+      </div>
+      <br>
+      <p class="text-center"><a class="link-opacity-100 fs-3" routerLink="['/login']">Iniciar Sesion</a></p>
+    </form>
+  </div>
+</body>

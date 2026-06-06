@@ -1,0 +1,27 @@
+# --- Etapa 1: Construcción (Builder) ---
+# Usamos una imagen oficial de Node.js con Alpine Linux para un tamaño reducido.
+# 'AS build' le da un nombre a esta etapa, útil en builds multi-etapa.
+FROM node:18-alpine AS build
+
+# Establecemos el directorio de trabajo dentro del contenedor.
+WORKDIR /app
+
+# Copiamos los archivos de definición de dependencias primero.
+# Esto aprovecha el caché de capas de Docker: si no cambian, no se vuelve a ejecutar 'npm install'.
+COPY package.json package-lock.json ./
+
+# Instalamos las dependencias del proyecto.
+RUN npm install
+
+# Copiamos el resto de los archivos fuente de la aplicación al contenedor.
+COPY . .
+
+# Ejecutamos el comando de build de Angular para producción.
+# Esto creará la salida en la carpeta por defecto: /app/dist/nombre-del-proyecto/
+RUN npm run build -- --configuration production
+
+# ---- NUEVO PASO PARA SOLUCIONAR EL PROBLEMA DE LA CARPETA VACÍA ----
+# El comando anterior crea una subcarpeta. Este comando mueve todo el contenido
+# de esa subcarpeta (ej. /app/dist/mi-proyecto/*) directamente a /app/dist/
+# y luego elimina la subcarpeta vacía, dejando los archivos listos para el volumen.
+RUN sh -c 'SUBDIR=$(ls /app/dist) && mv /app/dist/$SUBDIR/* /app/dist/ && rmdir /app/dist/$SUBDIR'

@@ -1,0 +1,243 @@
+<div class="position-relative">
+  <br />
+  <h1 class="position-absolute top-0 start-50 translate-middle-x">
+    Registro de Airbnb
+  </h1>
+  <br />
+</div>
+<br />
+<div class="container">
+  <form class="row g-3" (ngSubmit)="guardar()" [formGroup]="airbnbForm">
+    <div class="row row-cols-2">
+      <div class="col-9">
+        <legend class="h3">Departamento</legend>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="departamento" class="form-label">*Departamento</label>
+            <input
+              type="text"
+              list="datalistOptions"
+              formControlName="departamento"
+              class="form-control"
+              placeholder="Seleccionar un departamento"
+            />
+            <datalist id="datalistOptions">
+              <option
+                *ngFor="let propietario of propietarios"
+                [value]="propietario.departamento"
+              >
+                {{ propietario.nombres + " " + propietario.apellidos }}
+              </option>
+            </datalist>
+          </div>
+          <div class="col-md-5">
+            <label class="form-label">Propietario</label>
+            <input
+              type="text"
+              [value]="propietario()"
+              disabled
+              class="form-control"
+            />
+          </div>
+          <div class="col-md-3">
+            <!-- <label class="form-label">*Fecha de Ingreso</label>
+              <input type="date" class="form-control" formControlName="fechaIngreso" /> -->
+          </div>
+        </div>
+
+        <legend class="h3">Residente</legend>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="nombres" class="form-label">*Nombres</label>
+            <input
+              type="text"
+              formControlName="nombres"
+              class="form-control"
+              id="nombres"
+            />
+          </div>
+          <div class="col-md-4">
+            <label for="apellidos" class="form-label">*Apellidos</label>
+            <input
+              type="text"
+              formControlName="apellidos"
+              class="form-control"
+              id="apellidos"
+            />
+          </div>
+          <div class="col-md-3">
+            <label for="basic-url" class="form-label"
+              >*Documento de identidad</label
+            >
+            <input
+            type="text"
+            formControlName="docIdentidad"
+            class="form-control"
+            aria-label="Seleccionar documento de identidad"
+            />
+          </div>
+          <div class="col-md-1">
+            <button type="button" (click)="buscar()" class="btn btn-primary" style="
+            margin-top: 30px;
+        ">
+              <i class="bi bi-search"></i>
+            </button>
+
+          </div>
+
+          <div class="col-2">
+            <label for="telefono" class="form-label">*Telefono</label>
+            <input
+              type="text"
+              formControlName="telefono"
+              class="form-control"
+              id="telefono"
+              placeholder=""
+            />
+          </div>
+          <div class="col-3">
+            <label for="emailPropietario" class="form-label"
+              >*correo electronico</label
+            >
+            <input
+              type="email"
+              formControlName="correoElectronico"
+              class="form-control"
+              id="emailPropietario"
+              placeholder=""
+            />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Familiar</label>
+            <input
+              type="text"
+              list="datalistOptions1"
+              formControlName="familiar"
+              class="form-control"
+              placeholder="Seleccione un tipo de familiar"
+            />
+            <datalist id="datalistOptions1">
+              <!-- <option *ngFor="let propietario of propietarios" [value]="propietario.departamento">{{propietario.nombres + ' ' + propietario.apellidos}}</option> -->
+              <option value="Padre">Padre</option>
+              <option value="Madre">Madre</option>
+              <option value="Hijo">Hijo</option>
+            </datalist>
+          </div>
+          <div class="col-md-1">
+            <!-- <label for="inputAddress2" class="form-label">Inquilino</label><br> -->
+            <!-- <input type="text" class="form-control" id="inputAddress2" placeholder="Apartment, studio, or floor"> -->
+            <!-- <input class="form-check-input" type="checkbox" formControlName="inquilino" id="gridCheck"> -->
+          </div>
+          <div class="col-md-1">
+            <label for="inputAddress2" class="form-label">Titular</label><br />
+            <!-- <input type="text" class="form-control" id="inputAddress2" placeholder="Apartment, studio, or floor"> -->
+            <input
+              class="form-check-input"
+              type="checkbox"
+              formControlName="titular"
+              id="gridCheck"
+            />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">N° Bodega</label>
+            <input
+              formControlName="bodega"
+              placeholder="Ej: 15-16-17"
+              type="text"
+              class="form-control"
+            />
+          </div>
+          <div class="col-md-2">
+            <label for="inputAddress2" class="form-label">Tiene vehiculo</label
+            ><br />
+            <!-- <input type="text" class="form-control" id="inputAddress2" placeholder="Apartment, studio, or floor"> -->
+            <input
+              class="form-check-input"
+              type="checkbox"
+              formControlName="ifvehiculo"
+              id="gridCheck"
+            />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Placa del vehiculo</label>
+            <input formControlName="placa" type="text" class="form-control" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Marca</label>
+            <input formControlName="marca" type="text" class="form-control" />
+          </div>
+          <div class="col-md-1">
+            <label class="form-label">Color</label>
+            <input formControlName="color" type="text" class="form-control" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">N° Parqueo</label>
+            <input
+              formControlName="nroParqueo"
+              placeholder="Ej: 15-16-17"
+              class="form-control"
+            />
+          </div>
+          <div class="col-md-3">
+            <label for="inputCity" class="form-label">Propietario</label>
+            <input
+              type="text"
+              formControlName="propParqueo"
+              class="form-control"
+              id="inputCity"
+            />
+          </div>
+        </div>
+        <div class="col-9">
+          <br />
+          <button
+            type="submit"
+            [disabled]="this.airbnbForm.invalid || this.procesandoAccion"
+            class="btn btn-primary btn-lg"
+          >
+            Registrar
+          </button>
+        </div>
+      </div>
+      <div class="col-3">
+        <div style="text-align: center">
+          <div>
+            <webcam
+              [height]="250"
+              [width]="250"
+              [trigger]="triggerObservable"
+              (imageCapture)="handleImage($event)"
+              *ngIf="mostrarWebcam"
+              [switchCamera]="nextWebcamObservable"
+              [imageQuality]="1"
+              (cameraSwitched)="cameraSwitched($event)"
+              (initError)="handleInitError($event)"
+            ></webcam>
+
+            <button
+              type="button"
+              class="btn btn-primary m-5"
+              (click)="triggerCaptura()"
+            >
+              Tomar foto
+            </button>
+            <div class="input-group mb-3">
+              <input
+                type="file"
+                class="form-control"
+                (change)="onFileSelected($event)"
+                id="inputGroupFile02"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="snapshot" *ngIf="imagenWebcam"> -->
+        <div class="snapshot" *ngIf="this.base64Image">
+          <img [height]="200" [width]="250" [src]="this.base64Image" />
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
